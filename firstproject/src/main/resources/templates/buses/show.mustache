@@ -1,0 +1,79 @@
+{{>bus_layouts/header}}
+
+<!-- 페이지 전용 CSS -->
+<link rel="stylesheet" href="/css/bus-show.css">
+
+
+<div class="container py-3">
+    <main>
+        <!-- API 카드 리스트 -->
+        <div class="row row-cols-1 row-cols-md-3 g-3 triples" id="sched">
+            {{#apiItems}}
+                <div class="col sch">
+                    <div class="card h-100 text-center">
+                        <div class="card-header fw-bold">
+                            {{depPlaceNm}} <br> → {{arrPlaceNm}}
+                            <button
+                                type = "button"
+                                class = "fav-btn"
+                                aria-pressed = "false"
+                                title = "즐겨찾기"
+                                data-dep = "{{depPlaceNm}}"
+                                data-arr = "{{arrPlaceNm}}"
+                                data-fav-id = "">
+                                ☆
+                            </button>
+
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">{{charge}}원</h2>
+                            <p class="card-text">
+                                날짜 : {{isoDate}}<br>
+                                소요시간 : {{duration}}분<br>
+                                출발 : {{depHHmm}}<br>
+                                도착 : {{arrHHmm}}<br>
+                                등급 : {{gradeNm}}
+                            </p>
+                            <a href="/bus/home" class="btn btn-dark">확인</a>
+                        </div>
+                    </div>
+                </div>
+            {{/apiItems}}
+        </div>
+
+        <!-- 좌/우 네비게이션 -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            {{#hasPrev}}
+                <a class="btn btn-outline-secondary"
+                   href="/bus/api-search?depTerminalId={{depTerminalId}}&arrTerminalId={{arrTerminalId}}&date={{date}}&page={{prevPage}}{{#after}}&after={{after}}{{/after}}{{#time}}&time={{time}}{{/time}}">‹</a>
+            {{/hasPrev}}
+            {{^hasPrev}}
+                <button class="btn btn-outline-secondary" disabled>‹</button>
+            {{/hasPrev}}
+
+            {{#pageDisplay}}<span>{{pageDisplay}} / {{totalPages}}</span>{{/pageDisplay}}
+            {{^pageDisplay}}<span>1 / 1</span>{{/pageDisplay}}
+
+            {{#hasNext}}
+                <a class="btn btn-outline-secondary"
+                   href="/bus/api-search?depTerminalId={{depTerminalId}}&arrTerminalId={{arrTerminalId}}&date={{date}}&page={{nextPage}}{{#after}}&after={{after}}{{/after}}{{#time}}&time={{time}}{{/time}}">›</a>
+            {{/hasNext}}
+            {{^hasNext}}
+                <button class="btn btn-outline-secondary" disabled>›</button>
+            {{/hasNext}}
+        </div>
+
+        <!-- 검색 실패 -->
+        {{^apiItems}}
+            <p class="text-muted">표시할 시간표가 없습니다. 위로 돌아가 검색해 주세요.</p>
+        {{/apiItems}}
+
+
+    </main>
+</div>
+
+
+<!-- 페이지 전용 JS -->
+<script src="/js/bus-show.js" defer></script>
+
+{{>bus_layouts/footer}}

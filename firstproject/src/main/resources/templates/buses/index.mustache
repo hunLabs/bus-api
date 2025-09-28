@@ -1,0 +1,31 @@
+{{>bus_layouts/header}}
+
+<div class="container py-3">
+    <main>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            {{#busList}}
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-header fw-bold">{{depPlace}} -> {{arrPlace}}</div>
+                        <div class="card-body">
+                            <h2 class="card-title">{{price}}원</h2>
+                            <p class="card-text">
+                                출발: {{depTime}}<br>
+                                도착: {{arrTime}}<br>
+                                소요시간: {{duration}}<br>
+                                등급: {{gradeNm}}
+                            </p>
+                            <a class="btn btn-dark" href="/bus/{{id}}">확인</a>
+                        </div>
+                    </div>
+                </div>
+            {{/busList}}
+        </div>
+
+        {{^busList}}
+            <p class="text-muted mt-3">DB에 노선이 없습니다. 우측의 “API로 조회”로 검색해 보세요.</p>
+        {{/busList}}
+    </main>
+</div>
+
+{{>bus_layouts/footer}}

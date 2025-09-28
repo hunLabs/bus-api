@@ -1,0 +1,12 @@
+/* 카드 여백 살짝 축소 */
+.fav-card .card-header { padding: .5rem .75rem; }
+.fav-card .card-body   { padding: .75rem; }
+
+/* 카드 높이 균일하게 보이도록 보정 (부트스트랩 h-100과 함께) */
+.favorites-grid .col { display: flex; }
+.favorites-grid .card { width: 100%; }
+
+/* 더 작은 기기에서 그리드 간격 살짝 줄이기 */
+@media (max-width: 480px) {
+    .favorites-grid { row-gap: .5rem; }
+}

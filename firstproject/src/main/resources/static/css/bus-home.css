@@ -1,0 +1,14 @@
+.label-fixed {
+    width: 92px;
+    justify-content: center;
+    white-space: pre; /* 띄어쓰기 */
+}
+
+.weather-card:before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+            radial-gradient(1200px 400px at -10% -30%, rgba(13, 100, 253, .25), transparent 55%),
+            radial-gradient(900px 300px at 120% 120%, rgba(25, 135, 84, .25), transparent 60%);
+    pointer-events: none;
+}

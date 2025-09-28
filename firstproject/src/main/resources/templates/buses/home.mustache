@@ -1,0 +1,106 @@
+{{>bus_layouts/header}}
+
+<!-- 페이지 전용 CSS -->
+<link rel="stylesheet" href="/css/bus-home.css">
+
+
+<form class="container py-4" action="/bus/api-search" method="get">
+    <!-- 출발지 선택 -->
+    <div class="input-group mb-3">
+        <label class="input-group-text label-fixed" for="depSelect">출발 도시</label>
+        <select class="form-select" id="depSelect" name="depTerminalId" required>
+            <option value="">출발지 선택</option>
+            {{#depList}}
+            <option value="{{terminalId}}">{{terminalNm}} ({{terminalId}})</option>
+            {{/depList}}
+        </select>
+    </div>
+
+    <!-- 도착지 선택 -->
+    <div class="input-group mb-3">
+        <label class="input-group-text label-fixed" for="arrSelect">도착 도시</label>
+        <select class="form-select" id="arrSelect" name="arrTerminalId" required>
+            <option value="">도착지 선택</option>
+            {{#arrList}}
+                <option value="{{terminalId}}">{{terminalNm}} ({{terminalId}})</option>
+            {{/arrList}}
+        </select>
+    </div>
+
+    <!-- 날짜 + 시간 -->
+    <div class="mb-3">
+        <div class="input-group">
+            <label class="input-group-text label-fixed" for="date">날      짜</label>
+            <input
+                type="text"
+                id="date"
+                name="date"
+                class="form-control"
+                placeholder="날짜 선택"
+                required/>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="input-group">
+            <label class="input-group-text label-fixed" for="time">시      간</label>
+            <input
+                    type="text"
+                    id="time"
+                    name="time"
+                    class="form-control"
+                    placeholder="시간 선택(선택시간 이후만 표시, 미선택시 전체 표시)"
+                    />
+        </div>
+    </div>
+
+    <!-- 서버로 보낼 컷오프 yyyyMMddHHmm -->
+    <input type="hidden" id="after" name="after"/>
+
+    <!-- flatpickr -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ko.js"></script>
+
+
+    <!-- 검색 버튼 -->
+    <button type="submit" class="btn btn-primary">검색</button>
+
+    <!-- 기상청 날씨 위젯 -->
+    <div class="container my-3">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+                <div class="card border-0 shadow-lg overflow-hidden position-relative weather-card">
+                    <div class="card-body p-4 position-relative">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="{{weatherIcon}}" alt="{{skyText}}" width="84" height="84" class="flex-shrink-0"/>
+
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-baseline gap-2">
+                                    <h2 class="mb-0 fw-bold">{{tmp}}℃</h2>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold">
+                                        강수 확률 : {{pop}}%
+                                    </span>
+                                </div>
+
+                                <div class="mt-1 text-body-secondary">
+                                    하늘 : <span class="fw-semibold text-body">{{skyText}} / </span>
+                                    {{#ptyText}} 강수형태 : <span class="fw-semibold text-body">{{ptyText}}</span>{{/ptyText}}
+                                </div>
+
+                                {{#fcstTime}}
+                                    <div class="small text-body-secondary mt-1">예보 시각 : {{fcstTime}}</div>
+                                {{/fcstTime}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- 페이지 전용 JS -->
+<script src="/js/bus-home.js" defer></script>
+
+
+{{>bus_layouts/footer}}

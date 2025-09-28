@@ -1,0 +1,37 @@
+/* 3개씩 보여줄 때 두 번째(가운데) 카드 강조 */
+.triples > .col:nth-child(3n+2) .card { background: #111; color: #fff; border-color: #fff; }
+.triples > .col:nth-child(3n+2) .card .card-header,
+.triples > .col:nth-child(3n+2) .card .card-title { color: #fff; }
+.triples > .col:nth-child(3n+2) .btn { background: #fff; color: #000; border-color: #fff; }
+
+/* ★ 즐겨찾기 버튼 위치/리셋 */
+.card-header { position: relative; }
+.fav-btn {
+    position: absolute; top: 6px; right: 8px;
+    appearance: none;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0;
+    line-height: 1;
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+}
+.fav-btn[aria-pressed="true"] {
+    color: #ffb400;
+}
+
+/* 가운데(검정) 카드에서 가독성 강화 */
+.triples > .col:nth-child(3n+2) .card-header .fav-btn {
+    color: #ffffff;
+    text-shadow:
+            0 0 2px rgba(0,0,0,.85),
+            0 0 4px rgba(0,0,0,.6);
+}
+.triples > .col:nth-child(3n+2) .card-header .fav-btn[aria-pressed="true"] {
+    color: #ffd54f;
+    text-shadow:
+            0 0 2px rgba(0,0,0,.9),
+            0 0 6px rgba(0,0,0,.75);
+}

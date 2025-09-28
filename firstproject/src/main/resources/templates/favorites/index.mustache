@@ -1,0 +1,42 @@
+{{>bus_layouts/header}}
+<link rel="stylesheet" href="/css/favorites.css">
+
+<div class="container py-3">
+    <h5 class="mb-3">즐겨찾기</h5>
+
+    <!-- 가로 그리드: 모바일 1열, sm>= 2열, lg>= 3열 -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 favorites-grid">
+        {{#items}}
+            <div class="col">
+                <div class="card h-100 text-center fav-card">
+                    <div class="card-header fw-semibold py-2">
+                        {{depPlace}} → {{arrPlace}}
+                    </div>
+                    <div class="card-body d-flex flex-column py-2">
+                        {{#label}}<div class="text-muted small mb-2">{{label}}</div>{{/label}}
+
+                        <!-- 버튼을 짧게: 가운데 정렬 + 자동 너비 -->
+                        <a class="btn btn-outline-primary btn-sm mt-auto mx-auto d-inline-block w-auto"
+                           href="/favorites/go?dep={{depPlace}}&arr={{arrPlace}}{{#id}}&id={{id}}{{/id}}">
+                        선택
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {{/items}}
+    </div>
+
+    {{^items}}
+        <p class="text-muted">즐겨찾기가 없습니다.</p>
+    {{/items}}
+
+    <div class="d-flex justify-content-between align-items-center mt-2">
+        <a class="btn btn-outline-secondary btn-sm"
+           href="/favorites?page={{pagePrev}}&size=20&sort={{sort}}&q={{q}}">‹</a>
+        <span class="small">{{pageNum}}</span>
+        <a class="btn btn-outline-secondary btn-sm"
+           href="/favorites?page={{pageNext}}&size=20&sort={{sort}}&q={{q}}">›</a>
+    </div>
+</div>
+
+{{>bus_layouts/footer}}
